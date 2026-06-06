@@ -34,6 +34,12 @@ lexico = {
     "ver":         ["V_LISTAR"],
     "consulta":    ["V_LISTAR"],
     "consultar":   ["V_LISTAR"],
+    "apunta":      ["V_AGREGAR"],
+    "apuntar":     ["V_AGREGAR"],
+    "cancela":     ["V_ELIMINAR"],
+    "cancelar":    ["V_ELIMINAR"],
+    "completa":    ["V_AGREGAR"],
+    "completar":   ["V_AGREGAR"],
 
     # Determinantes
     "el":          ["DET"],
@@ -63,6 +69,10 @@ lexico = {
     "hoy":         ["TIEMPO"],
     "tarde":       ["TIEMPO", "N"],
     "noche":       ["TIEMPO", "N"],
+    "maniana":     ["TIEMPO", "N"],
+    "semana":      ["TIEMPO", "N"],
+    "finde":       ["TIEMPO"],
+    "finde_semana":["TIEMPO"],
     "ahora":       ["TIEMPO"],
     "despues":     ["TIEMPO"],
     "después":     ["TIEMPO"],
@@ -91,6 +101,14 @@ lexico = {
     "semanales":   ["ADJ"],
     "diaria":      ["ADJ"],
     "diarias":     ["ADJ"],
+    "inmediata":   ["ADJ"],
+    "inmediatas":  ["ADJ"],
+    "inmediato":   ["ADJ"],
+    "inmediatos":  ["ADJ"],
+    "facil":       ["ADJ"],
+    "faciles":     ["ADJ"],
+    "dificil":     ["ADJ"],
+    "dificiles":   ["ADJ"],
 
     # Palabras de tiempo adicionales
     "semana":      ["N", "TIEMPO"],
