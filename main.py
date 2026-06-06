@@ -1,17 +1,7 @@
-# ============================================================
-# main.py — Interfaz principal del analizador sintáctico
-# Proyecto Final — PLN
-# Universidad del Valle — Luz Carime Lucumí Hernández
-# ============================================================
-
-# Punto de entrada del sistema. Ofrece un menú interactivo
-# para ingresar comandos y ver su análisis sintáctico completo.
-
+# Menu interactivo para probar comandos
 from analyzer import analizar
 
-# ============================================================
-# PARTE 1: Casos de prueba predefinidos
-# ============================================================
+# Casos de prueba
 
 casos_de_prueba = [
     "agrega comprar leche a mi lista",

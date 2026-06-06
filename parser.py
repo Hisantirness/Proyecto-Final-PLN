@@ -1,18 +1,5 @@
-# ============================================================
-# parser.py — Chart parser tipo Earley con árboles de derivación
-# Proyecto Final — PLN
-# Universidad del Valle — Luz Carime Lucumí Hernández
-# ============================================================
-
-# Implementación del algoritmo de Earley (chart parser) que
-# reconoce oraciones según la CFG y genera todos los árboles
-# de derivación posibles para detectar ambigüedad sintáctica.
-
+# Earley chart parser con arboles de derivacion
 from grammar import gramatica, simbolo_inicial, es_terminal, producciones_de
-
-# ============================================================
-# PARTE 1: Estado del parser (Earley item)
-# ============================================================
 
 class Estado:
     """Un estado (o item) de Earley representa una regla con un punto
@@ -46,12 +33,7 @@ class Estado:
         )
         return f"{self.lhs} -> {' '.join(rhs_con_punto)}  [{self.inicio}]"
 
-# ============================================================
-# PARTE 2: Palabras originales para los árboles
-# ============================================================
-
-# Guardamos las palabras originales para usarlas en los árboles
-# en lugar de solo las categorías gramaticales.
+# Guardamos las palabras originales para los arboles
 palabras_originales_global = []
 
 def establecer_palabras(palabras):
@@ -63,14 +45,7 @@ def palabra_en_posicion(pos):
         return palabras_originales_global[pos]
     return f"@{pos}"
 
-# ============================================================
-# PARTE 3: Chart con soporte para múltiples variantes
-# ============================================================
-
-# Cada entrada del chart es un diccionario que mapea
-# (clave) -> [lista de estados con distintas derivaciones]
-# Esto permite que un mismo estado tenga múltiples hijos
-# (diferentes árboles) para capturar la ambigüedad.
+# Chart con soporte para multiples variantes (ambiguedad)
 
 class Chart:
     def __init__(self, n):
@@ -111,9 +86,7 @@ class Chart:
         for lista in self.celdas[i].values():
             yield lista[0]
 
-# ============================================================
-# PARTE 3: Algoritmo de Earley con Chart
-# ============================================================
+# Algoritmo de Earley
 
 def earley_parsear(tokens, gramatica, inicio):
     """Ejecuta el algoritmo de Earley sobre una lista de tokens.
@@ -176,9 +149,7 @@ def completar(estado, i, chart, agenda):
             if chart.agregar(nuevo, i):
                 agenda.append(nuevo)
 
-# ============================================================
-# PARTE 4: Extracción de árboles desde el chart
-# ============================================================
+# Extraccion de arboles desde el chart
 
 def extraer_arboles(chart, n, inicio):
     """Extrae todos los árboles de derivación válidos desde el chart."""
@@ -220,9 +191,7 @@ def construir_arbol(estado):
 
     return nodo
 
-# ============================================================
-# PARTE 5: Función principal de parseo
-# ============================================================
+# Funcion principal de parseo
 
 def parsear(tokens, palabras_originales, gramatica, inicio="CMD"):
     """Función principal: ejecuta Earley y extrae los árboles."""
@@ -232,9 +201,7 @@ def parsear(tokens, palabras_originales, gramatica, inicio="CMD"):
     arboles = extraer_arboles(chart, n, inicio)
     return arboles
 
-# ============================================================
-# PARTE 6: Pruebas
-# ============================================================
+# Pruebas
 
 def probar_parser():
     from tokenizer import tokenizar

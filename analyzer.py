@@ -1,22 +1,10 @@
-# ============================================================
-# analyzer.py — Extracción de intención y detección de ambigüedad
-# Proyecto Final — PLN
-# Universidad del Valle — Luz Carime Lucumí Hernández
-# ============================================================
-
-# Este módulo toma los árboles de derivación generados por el
-# parser y extrae la intención del comando: qué acción realizar,
-# sobre qué tarea, con qué modificadores (tiempo, destino, filtro).
-# También detecta si hay ambigüedad (múltiples árboles).
-
+# Extrae la intencion del comando y detecta ambiguedad
 from tokenizer import tokenizar
 from parser import parsear
 from grammar import gramatica
 from tree import arbol_a_texto
 
-# ============================================================
-# PARTE 1: Extraer palabras de un árbol
-# ============================================================
+# Funciones auxiliares sobre arboles
 
 def extraer_palabras(nodo):
     """Recorre el árbol y retorna las palabras (hojas) en orden."""
@@ -41,9 +29,7 @@ def todos_los_hijos_con_etiqueta(nodo, etiqueta):
     return [h for h in nodo.hijos if h.etiqueta == etiqueta]
 
 
-# ============================================================
-# PARTE 2: Extraer la intención de un árbol
-# ============================================================
+# Extraer intencion
 
 def extraer_intencion_de_arbol(arbol):
     """Extrae la información semántica de un árbol de derivación.
@@ -108,9 +94,7 @@ def extraer_intencion_de_arbol(arbol):
     return info
 
 
-# ============================================================
-# PARTE 3: Reconstruir árbol como texto tipo "CMD → VERBO SN DESTINO"
-# ============================================================
+# Mostrar arbol como texto
 
 def arbol_a_formato_linea(nodo):
     """Convierte el árbol a formato compacto:
@@ -164,9 +148,7 @@ def arbol_a_formato_detallado(nodo):
     return " ".join(partes_estructurales), " ".join(partes_contenido)
 
 
-# ============================================================
-# PARTE 4: Función principal de análisis
-# ============================================================
+# Funcion principal de analisis
 
 def analizar(oracion):
     """Función principal: tokeniza, parsea y analiza un comando.
@@ -253,9 +235,7 @@ def analizar(oracion):
 
 
 
-# ============================================================
-# PARTE 5: Pruebas
-# ============================================================
+# Pruebas
 
 def probar_analyzer():
     oraciones = [

@@ -1,17 +1,4 @@
-# ============================================================
-# tree.py — Árbol de derivación sintáctica
-# Proyecto Final — PLN
-# Universidad del Valle — Luz Carime Lucumí Hernández
-# ============================================================
-
-# Representación del árbol de derivación generado por el parser.
-# Sigue la misma estructura vista en clase (arbol_desde_cero.py)
-# pero sin dependencia de matplotlib para que funcione en
-# cualquier entorno.
-
-# ============================================================
-# PARTE 1: Clase Nodo del árbol
-# ============================================================
+# Arbol de derivacion y funciones de visualizacion
 
 class Nodo:
     """Cada nodo del árbol tiene una etiqueta (símbolo gramatical)
@@ -32,9 +19,7 @@ class Nodo:
     def es_hoja(self):
         return len(self.hijos) == 0
 
-# ============================================================
-# PARTE 2: Visualización del árbol en texto
-# ============================================================
+# Visualizacion del arbol
 
 def mostrar_arbol(nodo, nivel=0, prefijo=""):
     """Imprime el árbol de derivación en formato texto con
@@ -97,9 +82,7 @@ def arbol_a_linea(nodo):
     return f"{nodo.etiqueta} → {' '.join(hijos_str)}"
 
 
-# ============================================================
-# PARTE 3: Recorrido del árbol
-# ============================================================
+# Recorrido del arbol
 
 def recorrer_preorden(nodo, resultado=None):
     """Recorre el árbol en preorden y retorna las etiquetas."""
@@ -120,9 +103,7 @@ def hojas_del_arbol(nodo):
         hojas.extend(hojas_del_arbol(h))
     return hojas
 
-# ============================================================
-# PARTE 4: Prueba del árbol
-# ============================================================
+# Prueba
 
 def probar_arbol():
     print("=== Prueba del Árbol de Derivación ===\n")

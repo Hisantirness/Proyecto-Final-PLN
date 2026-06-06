@@ -1,18 +1,5 @@
-# ============================================================
-# grammar.py — Gramática de Contexto Libre (CFG) para comandos
-# Proyecto Final — PLN
-# Universidad del Valle — Luz Carime Lucumí Hernández
-# ============================================================
-
-# La gramática define qué secuencias de categorías forman
-# comandos válidos en el dominio de asistentes de tareas.
-# Está diseñada para usarse con un parser tipo Earley.
-
-# ============================================================
-# PARTE 1: Descripción de la gramática
-# ============================================================
-#
-# La gramática cubre cuatro tipos de comandos:
+# CFG para comandos de tareas en espanol
+# Cuatro tipos de comandos:
 #
 #   1. AGREGAR:  "agrega [tarea] a [lista]"
 #                 "agrega [tarea] [tiempo]"
@@ -30,12 +17,7 @@
 #   V_AGREGAR, V_ELIMINAR, V_RECORDAR, V_LISTAR
 #   DET, PREP, N, ADJ, TIEMPO
 
-# ============================================================
-# PARTE 2: Reglas gramaticales
-# ============================================================
-
-# Cada no-terminal tiene una lista de producciones posibles.
-# Cada producción es una lista de símbolos (terminales o no-terminales).
+# Cada no-terminal tiene una lista de producciones posibles
 
 gramatica = {
 
@@ -79,15 +61,11 @@ gramatica = {
     ],
 }
 
-# ============================================================
-# PARTE 3: Símbolo inicial
-# ============================================================
+# Simbolo inicial
 
 simbolo_inicial = 'CMD'
 
-# ============================================================
-# PARTE 4: Utilidades para el parser
-# ============================================================
+# Utilidades para el parser
 
 def es_terminal(simbolo):
     """Un símbolo es terminal si no tiene producciones en la gramática."""

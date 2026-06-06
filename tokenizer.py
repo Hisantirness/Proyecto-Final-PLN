@@ -1,23 +1,8 @@
-# ============================================================
-# tokenizer.py — DFA para tokenizar comandos en español
-# Proyecto Final — PLN
-# Universidad del Valle — Luz Carime Lucumí Hernández
-# ============================================================
-
-# El DFA (Autómata Finito Determinista) recorre la oración
-# palabra por palabra y va clasificando cada token según
-# su categoría gramatical dentro del dominio de comandos
-# de tareas.
-
+# DFA para tokenizar comandos en espanol
 import re
 
-# ============================================================
-# PARTE 1: Léxico del dominio
-# ============================================================
-
-# El léxico asigna una o más categorías posibles a cada palabra.
-# Se usa un diccionario con listas porque hay palabras como
-# 'mañana' que pueden ser tiempo o sustantivo.
+# Cada palabra puede tener una o mas categorias
+# (ej: "mañana" es TIEMPO y N)
 
 lexico = {
     # Verbos de comando — categoría principal del sistema
@@ -141,9 +126,7 @@ lexico = {
     "clases":      ["N"],
 }
 
-# ============================================================
-# PARTE 2: Funciones de consulta al léxico
-# ============================================================
+# Consultas al léxico
 
 def categorias(palabra):
     """Retorna la lista de categorías posibles para una palabra.
@@ -163,23 +146,9 @@ def es_categoria(palabra, cat):
     """Verifica si una palabra puede tener una categoría específica."""
     return cat in categorias(palabra)
 
-# ============================================================
-# PARTE 3: DFA para validar la estructura del comando
-# ============================================================
-
-# El DFA tiene los siguientes estados:
-#   Q0  — estado inicial, espera verbo
-#   Q1  — después del verbo, dentro del SN (tarea)
-#   Q2  — dentro del SN, después de un determinante
-#   Q3  — después del SN, espera preposición (destino/tiempo)
-#   Q4  — dentro del destino (PREP + DET + N)
-#   Q5  — comando completo (con destino o tiempo)
-#   QE  — estado de error
-# Los estados Q1 y Q5 son de aceptación: un comando con verbo + SN
-# también es válido aunque no tenga destino o tiempo explícito.
-
-# Tabla de transiciones del DFA
-# Formato: (estado_actual, categoria) -> estado_siguiente
+# DFA: Q0=inicio, Q1=despues del verbo, Q2=despues de DET,
+# Q3=despues de PREP, Q4=dentro de destino, Q5=completo, QE=error
+# Q1 y Q5 son estados de aceptacion
 transiciones = {
     # Desde Q0 (inicio): solo verbos pueden empezar
     ("Q0", "V_AGREGAR"):   "Q1",
@@ -250,9 +219,7 @@ def tokenizar(oracion):
     return resultado, valido
 
 
-# ============================================================
-# PARTE 4: Pruebas del tokenizer
-# ============================================================
+# Pruebas
 
 def probar_tokenizer():
     oraciones = [
