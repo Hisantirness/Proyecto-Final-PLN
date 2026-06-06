@@ -1,0 +1,50 @@
+# ============================================================
+# test_cases.txt — Casos de prueba para el analizador
+# Proyecto Final — PLN
+# Universidad del Valle
+# ============================================================
+#
+# Formato: cada línea es un comando de entrada.
+# Ejecutar con: python main.py (opcion 2)
+# O manualmente: desde el analizador importar analizar
+#
+# ============================================================
+
+# --- Casos válidos ---
+
+# Agregar tarea con destino
+agrega comprar leche a mi lista
+
+# Eliminar tarea con destino
+elimina comprar leche de mi lista
+
+# Recordar tarea con tiempo
+recuérdame estudiar PLN el lunes
+
+# Listar tareas con filtro
+lista mis tareas pendientes
+
+# Listar tareas simple
+lista tareas
+
+# Recordar con tiempo simple
+recuerda comprar pan mañana
+
+# Agregar con tiempo
+agrega estudiar python mañana
+
+# Agregar tarea simple
+agrega comprar pan
+
+# --- Casos ambiguos ---
+
+# Ambigüedad: "urgente" puede modificar a "tarea" o a "mañana"
+agrega la tarea urgente mañana
+
+# --- Casos inválidos ---
+
+# Orden incorrecto
+leche comprar mañana recuérdame
+
+# Verbo desconocido
+haz la tarea
