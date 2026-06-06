@@ -15,11 +15,16 @@
 
 class Nodo:
     """Cada nodo del árbol tiene una etiqueta (símbolo gramatical)
-    y una lista de hijos."""
+    y una lista de hijos.
 
-    def __init__(self, etiqueta, hijos=None):
+    Para nodos hoja (terminales), etiqueta guarda la palabra original
+    y categoria guarda la categoría gramatical (V_AGREGAR, N, DET, ...).
+    Para nodos no-terminales, etiqueta es el símbolo gramatical (SN, CMD...)."""
+
+    def __init__(self, etiqueta, hijos=None, categoria=None):
         self.etiqueta = etiqueta
         self.hijos = hijos if hijos else []
+        self.categoria = categoria
 
     def agregar_hijo(self, hijo):
         self.hijos.append(hijo)

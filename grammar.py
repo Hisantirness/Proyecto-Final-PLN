@@ -58,6 +58,7 @@ gramatica = {
     'SN': [
         ['N'],
         ['N', 'SN'],          # tarea compuesta: "comprar leche"
+        ['N', 'ADJ'],         # "tareas pendientes" sin determinante
         ['DET', 'N'],
         ['DET', 'N', 'ADJ'],
         ['DET', 'N', 'SN'],   # "la tarea urgente" con más

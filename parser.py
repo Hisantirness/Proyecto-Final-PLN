@@ -47,7 +47,24 @@ class Estado:
         return f"{self.lhs} -> {' '.join(rhs_con_punto)}  [{self.inicio}]"
 
 # ============================================================
-# PARTE 2: Chart con soporte para múltiples variantes
+# PARTE 2: Palabras originales para los árboles
+# ============================================================
+
+# Guardamos las palabras originales para usarlas en los árboles
+# en lugar de solo las categorías gramaticales.
+palabras_originales_global = []
+
+def establecer_palabras(palabras):
+    global palabras_originales_global
+    palabras_originales_global = palabras
+
+def palabra_en_posicion(pos):
+    if pos < len(palabras_originales_global):
+        return palabras_originales_global[pos]
+    return f"@{pos}"
+
+# ============================================================
+# PARTE 3: Chart con soporte para múltiples variantes
 # ============================================================
 
 # Cada entrada del chart es un diccionario que mapea
@@ -141,12 +158,12 @@ def predecir(estado, i, chart, agenda, gramatica):
 def scan(estado, i, tokens, chart, agenda):
     """Verifica si el terminal después del punto coincide con el token actual."""
     if i < len(tokens) and estado.sig_simbolo() == tokens[i]:
-        token_state = Estado(tokens[i], [], 0, i)
+        palabra = palabra_en_posicion(i)
+        token_state = Estado(tokens[i], [palabra], 0, i)
         nuevos_hijos = list(estado.hijos) + [token_state]
         nuevo = Estado(estado.lhs, estado.rhs, estado.dot + 1,
                        estado.inicio, nuevos_hijos)
-        if chart.agregar(nuevo, i + 1):
-            agenda.append(nuevo)
+        chart.agregar(nuevo, i + 1)
 
 
 def completar(estado, i, chart, agenda):
@@ -185,12 +202,20 @@ def construir_arbol(estado):
     from tree import Nodo
     nodo = Nodo(estado.lhs)
 
+    no_terminales = set(gramatica.keys())
+
     for hijo_estado in estado.hijos:
-        if hijo_estado.rhs:
+        if hijo_estado.lhs in no_terminales:
+            # Es un no-terminal
             sub_arbol = construir_arbol(hijo_estado)
             if sub_arbol is not None:
                 nodo.agregar_hijo(sub_arbol)
+        elif hijo_estado.rhs:
+            # Terminal con palabra original
+            # Guardamos la categoría (lhs) para la visualización estructural
+            nodo.agregar_hijo(Nodo(hijo_estado.rhs[0], categoria=hijo_estado.lhs))
         else:
+            # Terminal sin palabra (solo categoría)
             nodo.agregar_hijo(Nodo(hijo_estado.lhs))
 
     return nodo
@@ -199,8 +224,9 @@ def construir_arbol(estado):
 # PARTE 5: Función principal de parseo
 # ============================================================
 
-def parsear(tokens, gramatica, inicio="CMD"):
+def parsear(tokens, palabras_originales, gramatica, inicio="CMD"):
     """Función principal: ejecuta Earley y extrae los árboles."""
+    establecer_palabras(palabras_originales)
     n = len(tokens)
     chart = earley_parsear(tokens, gramatica, inicio)
     arboles = extraer_arboles(chart, n, inicio)
@@ -233,7 +259,8 @@ def probar_parser():
             continue
 
         categorias = [cat for _, cat in resultado]
-        arboles = parsear(categorias, gramatica)
+        palabras = [palabra for palabra, _ in resultado]
+        arboles = parsear(categorias, palabras, gramatica)
 
         if not arboles:
             print(f"'{oracion}'")

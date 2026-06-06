@@ -25,10 +25,19 @@ lexico = {
     "agregar":     ["V_AGREGAR"],
     "añade":       ["V_AGREGAR"],
     "anade":       ["V_AGREGAR"],
+    "añadir":      ["V_AGREGAR"],
+    "anadir":      ["V_AGREGAR"],
+    "pon":         ["V_AGREGAR"],
+    "poner":       ["V_AGREGAR"],
     "elimina":     ["V_ELIMINAR"],
     "eliminar":    ["V_ELIMINAR"],
     "borra":       ["V_ELIMINAR"],
+    "borrar":      ["V_ELIMINAR"],
     "quita":       ["V_ELIMINAR"],
+    "quitar":      ["V_ELIMINAR"],
+    "saca":        ["V_ELIMINAR"],
+    "sacar":       ["V_ELIMINAR"],
+    "remueve":     ["V_ELIMINAR"],
     "recuerda":    ["V_RECORDAR"],
     "recordar":    ["V_RECORDAR"],
     "recuérdame":  ["V_RECORDAR"],
@@ -37,6 +46,9 @@ lexico = {
     "listar":      ["V_LISTAR"],
     "muestra":     ["V_LISTAR"],
     "mostrar":     ["V_LISTAR"],
+    "ver":         ["V_LISTAR"],
+    "consulta":    ["V_LISTAR"],
+    "consultar":   ["V_LISTAR"],
 
     # Determinantes
     "el":          ["DET"],
@@ -95,6 +107,14 @@ lexico = {
     "diaria":      ["ADJ"],
     "diarias":     ["ADJ"],
 
+    # Palabras de tiempo adicionales
+    "semana":      ["N", "TIEMPO"],
+    "semanas":     ["N", "TIEMPO"],
+    "mes":         ["N", "TIEMPO"],
+    "meses":       ["N", "TIEMPO"],
+    "ano":         ["N", "TIEMPO"],
+    "año":         ["N", "TIEMPO"],
+
     # Sustantivos del dominio
     "tarea":       ["N"],
     "tareas":      ["N"],
@@ -103,6 +123,22 @@ lexico = {
     "recordatorios":["N"],
     "compra":      ["N"],
     "compras":     ["N"],
+    "proyecto":    ["N"],
+    "proyectos":   ["N"],
+    "trabajo":     ["N"],
+    "trabajos":    ["N"],
+    "examen":      ["N"],
+    "examenes":    ["N"],
+    "prueba":      ["N"],
+    "pruebas":     ["N"],
+    "cita":        ["N"],
+    "citas":       ["N"],
+    "reunion":     ["N"],
+    "reuniones":   ["N"],
+    "idea":        ["N"],
+    "ideas":       ["N"],
+    "clase":       ["N"],
+    "clases":      ["N"],
 }
 
 # ============================================================
