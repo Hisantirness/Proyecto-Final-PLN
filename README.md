@@ -38,6 +38,40 @@ Menú interactivo:
 - Opción 2: Ejecutar casos de prueba predefinidos
 - Opción 3: Salir
 
+## Definicion formal del DFA
+
+El DFA se define como la 5-tupla (Q, Σ, δ, q0, F):
+
+- **Q** = {Q0, Q1, Q2, Q3, Q4, Q5, QE}
+- **Σ** = {V_AGREGAR, V_ELIMINAR, V_RECORDAR, V_LISTAR, DET, N, ADJ, PREP, TIEMPO}
+- **q0** = Q0
+- **F** = {Q1, Q5}
+- **δ**: tabla de transiciones en tokenizer.py
+
+Estados:
+- Q0: inicio, espera verbo
+- Q1: despues del verbo, construyendo SN
+- Q2: despues de un determinante
+- Q3: despues de una preposicion
+- Q4: dentro del destino/tiempo
+- Q5: comando completo (aceptacion)
+- QE: error
+
+## Definicion formal de la gramatica
+
+G = (V, T, P, S) donde:
+
+- **V** (no terminales) = {CMD, SN, DESTINO, FTIEMPO}
+- **T** (terminales) = {V_AGREGAR, V_ELIMINAR, V_RECORDAR, V_LISTAR, DET, N, ADJ, PREP, TIEMPO}
+- **S** = CMD
+- **P**: producciones en grammar.py
+
+Las reglas cubren 4 tipos de comando:
+1. Agregar: CMD → V_AGREGAR SN DESTINO | V_AGREGAR SN FTIEMPO | V_AGREGAR SN
+2. Eliminar: CMD → V_ELIMINAR SN DESTINO | V_ELIMINAR SN
+3. Recordar: CMD → V_RECORDAR SN FTIEMPO | V_RECORDAR SN
+4. Listar: CMD → V_LISTAR SN | V_LISTAR
+
 ## Dependencias
 
 Python 3.6+. Sin dependencias externas.
